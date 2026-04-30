@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lorem Ipsum — Proposal Template</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&amp;family=DM+Sans:wght@300;400;500&amp;display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1714;
+      --warm: #f5f0e8;
+      --accent: #c8602a;
+      --mid: #7a6f62;
+      --light: #e8e0d0;
+      --rule: #d0c8b8;
+      --paper: #fffdfa;
+      --deep: #2a2622;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #ccc;
+      color: var(--ink);
+    }
+
+    .page {
+      width: 297mm;
+      min-height: 210mm;
+      height: 210mm;
+      background: var(--warm);
+      margin: 12mm auto;
+      display: grid;
+      grid-template-columns: 72mm 1fr;
+      grid-template-rows: 1fr auto;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .sidebar {
+      background: var(--ink);
+      color: var(--warm);
+      padding: 14mm 10mm 10mm 12mm;
+      display: flex;
+      flex-direction: column;
+      grid-row: 1;
+    }
+
+    .sidebar-label {
+      font-size: 7.5pt;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3mm;
+    }
+
+    .sidebar-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28pt;
+      line-height: 1.05;
+      font-weight: 400;
+      color: var(--warm);
+      margin-bottom: 8mm;
+    }
+
+    .cover-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 64pt;
+      line-height: 0.95;
+      font-weight: 400;
+      color: white;
+      margin-bottom: 10mm;
+      max-width: 190mm;
+    }
+
+    .sidebar-rule {
+      width: 20mm;
+      height: 1px;
+      background: var(--accent);
+      margin: 5mm 0;
+    }
+
+    .sidebar-nav {
+      margin-top: auto;
+    }
+
+    .nav-item {
+      font-size: 7.3pt;
+      letter-spacing: 0.06em;
+      color: #a09888;
+      padding: 2.5mm 0;
+      border-top: 1px solid #2e2a26;
+      display: flex;
+      align-items: center;
+      gap: 3mm;
+    }
+
+    .nav-item.active {
+      color: var(--warm);
+    }
+
+    .nav-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #2e2a26;
+      flex-shrink: 0;
+    }
+
+    .nav-item.active .nav-dot {
+      background: var(--accent);
+    }
+
+    .main {
+      padding: 14mm 14mm 10mm 14mm;
+      display: flex;
+      flex-direction: column;
+      grid-row: 1;
+    }
+
+    .section-label {
+      font-size: 7pt;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 4mm;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18pt;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 5mm;
+    }
+
+    p {
+      font-size: 8.8pt;
+      line-height: 1.56;
+      color: #3a3530;
+      font-weight: 300;
+      margin-bottom: 4mm;
+    }
+
+    .lede {
+      font-size: 10pt;
+      line-height: 1.6;
+      color: #3a3530;
+      max-width: 150mm;
+    }
+
+    .text-highlight {
+      font-weight: 500;
+      color: var(--ink);
+      padding: 0.2mm 0.8mm 0.3mm;
+      border-radius: 0.9mm;
+      background: rgba(200, 96, 42, 0.28);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .work-block {
+      background: white;
+      border-radius: 2mm;
+      padding: 5mm 6mm;
+    }
+
+    .work-block-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 11pt;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2mm;
+    }
+
+    .work-block-text {
+      font-size: 10pt;
+      line-height: 1.6;
+      color: #4a4540;
+      font-weight: 300;
+    }
+
+    .accent-block {
+      background: var(--accent);
+      border-radius: 2mm;
+      padding: 5mm 6mm;
+      color: white;
+    }
+
+    .accent-block .work-block-title,
+    .accent-block .work-block-text,
+    .accent-block p {
+      color: white;
+    }
+
+    .issue-stack,
+    .deliverable-grid,
+    .support-grid {
+      display: grid;
+    }
+
+    .issue-stack {
+      grid-template-columns: 1fr;
+      gap: 0;
+      width: 75%;
+    }
+
+    .deliverable-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 4mm;
+    }
+
+    .support-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7mm;
+    }
+
+    .issue-card {
+      background: white;
+      border-radius: 2mm;
+      padding: 0;
+    }
+
+    .issue-content {
+      padding: 4.5mm 5.5mm;
+    }
+
+    .issue-item-row {
+      display: grid;
+      grid-template-columns: 4mm 1fr;
+      gap: 3mm;
+      align-items: start;
+    }
+
+    .issue-inline-icon {
+      width: 3.6mm;
+      height: 3.6mm;
+      display: block;
+      margin-top: 1.1mm;
+    }
+
+    .issue-item-copy p {
+      margin-top: 1.2mm;
+    }
+
+    .issue-item-copy h3 {
+      color: var(--accent);
+    }
+
+    .issue-item + .issue-item {
+      border-top: 1px solid #efe9de;
+      padding-top: 4mm;
+      margin-top: 4mm;
+    }
+
+    .issue-card h3,
+    .deliverable-card h3,
+    .timeline-card h3,
+    .support-card h3,
+    .next-step-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 11pt;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 2mm;
+      color: var(--ink);
+    }
+
+    .issue-card p,
+    .deliverable-card p,
+    .timeline-card p,
+    .support-card p,
+    .next-step-card p {
+      font-size: 10pt;
+      line-height: 1.55;
+      margin-bottom: 0;
+    }
+
+    .issue-card .issue-item-copy h3 {
+      color: var(--accent);
+    }
+
+    .deliverable-card,
+    .timeline-card,
+    .support-card,
+    .next-step-card {
+      background: white;
+      border-radius: 2mm;
+      padding: 5mm 5.5mm;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .accent-block {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-bg-number {
+      position: absolute;
+      top: -24mm;
+      left: 2mm;
+      font-family: 'Playfair Display', serif;
+      font-size: 82mm;
+      line-height: 0.82;
+      color: rgba(26, 23, 20, 0.04);
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    .accent-block .card-bg-number {
+      color: rgba(255, 255, 255, 0.1);
+    }
+
+    .deliverable-card h3,
+    .deliverable-card p,
+    .accent-block .work-block-title,
+    .accent-block .work-block-text {
+      position: relative;
+      z-index: 1;
+    }
+
+    .support-card {
+      min-height: 74mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .support-card-image {
+      width: 100%;
+      height: 44mm;
+      border-radius: 1.5mm;
+      margin-bottom: 4mm;
+      background: var(--light);
+    }
+
+    .image-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px dashed var(--rule);
+      color: var(--mid);
+      font-size: 7pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5mm;
+      margin-top: 4mm;
+    }
+
+    .timeline-card {
+      background: #e6e0d8;
+      min-height: 84mm;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5mm;
+    }
+
+    .timeline-label {
+      font-size: 7pt;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5mm;
+      margin-top: 1mm;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 3mm;
+      align-items: flex-start;
+    }
+
+    .timeline-item-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .timeline-item-text {
+      font-size: 10pt;
+      line-height: 1.55;
+      color: #4a4540;
+      font-weight: 300;
+    }
+
+    .cost-total-box {
+      background: var(--ink);
+      color: var(--warm);
+      border-radius: 2mm;
+      padding: 8mm 9mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .cost-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 34pt;
+      font-weight: 400;
+      line-height: 1;
+      color: white;
+      margin-bottom: 2mm;
+    }
+
+    .cost-kicker {
+      font-size: 10pt;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #a09888;
+      margin-bottom: 3mm;
+    }
+
+    .milestones {
+      display: flex;
+      flex-direction: column;
+      gap: 3mm;
+      margin-top: 5mm;
+    }
+
+    .milestone {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3.5mm 5mm;
+      background: #2a2622;
+      border-radius: 1.5mm;
+    }
+
+    .milestone-name {
+      font-size: 10pt;
+      color: #c0b8a8;
+    }
+
+    .milestone-amount {
+      font-size: 10pt;
+      font-weight: 500;
+      color: white;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2mm;
+      margin-top: 3mm;
+    }
+
+    .tag {
+      background: var(--warm);
+      border: 1px solid var(--rule);
+      border-radius: 1mm;
+      padding: 1.5mm 3.5mm;
+      font-size: 10pt;
+      color: var(--mid);
+    }
+
+    .included-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5mm;
+      margin-top: 4mm;
+      align-items: flex-start;
+    }
+
+    .included-item {
+      background: var(--warm);
+      border: 1px solid var(--rule);
+      border-radius: 1mm;
+      padding: 2.6mm 3.5mm;
+      font-size: 10pt;
+      color: var(--mid);
+      line-height: 1.35;
+      width: auto;
+      max-width: 100%;
+    }
+
+    .lead-in {
+      font-size: 9.6pt;
+      line-height: 1.6;
+      color: #3a3530;
+      font-weight: 500;
+      margin-top: 3mm;
+    }
+
+    .apple-mark {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Apple Symbols", sans-serif;
+    }
+
+    .footer {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3mm 14mm 3mm 12mm;
+      border-top: 1px solid var(--rule);
+      background: var(--warm);
+    }
+
+    .footer-text {
+      font-size: 7pt;
+      color: var(--mid);
+      letter-spacing: 0.05em;
+    }
+
+    .print-bar {
+      width: 100%;
+      background: var(--warm);
+      border-bottom: 1px solid #b8b0a0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4mm 10mm;
+      font-size: 8.5pt;
+      color: var(--mid);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .print-bar-title {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 8.5pt;
+      color: var(--mid);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+
+    .print-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 5mm;
+    }
+
+    .print-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 1.5mm;
+      padding: 2.5mm 6mm;
+      font-size: 8pt;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+    }
+
+    .print-btn:hover {
+      background: #b85525;
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+        width: 297mm;
+        height: 210mm;
+      }
+
+      .print-bar {
+        display: none !important;
+      }
+
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!--
+    AI TEMPLATE NOTES
+    Replace bracketed placeholders with proposal-specific content.
+    Preserve page structure, classes, and approximate text length to keep the presentation print-ready.
+    Replace lorem ipsum with concise, proposal-ready copy for each slide.
+    Sender name should always be Nando Rossi.
+    Use styled text for [Project Name] by default. Replace it with a client/company logo only if explicitly requested.
+  -->
+
+  <div class="print-bar">
+    <span class="print-bar-title">[Project Name] — [Proposal Focus] · [Sender Name] → [Client Name] · [Proposal Date]</span>
+    <div class="print-bar-right">
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <div class="page" style="grid-template-columns:1fr;">
+    <div
+      style="background:var(--ink); display:flex; flex-direction:column; justify-content:space-between; padding:18mm 20mm 12mm 20mm;">
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+        <div class="cover-title">[Project Name]</div>
+        <div style="width:24mm; height:2px; background:var(--accent); margin-bottom:10mm;"></div>
+        <div style="font-size:11pt; font-weight:300; color:#a09888; max-width:126mm; line-height:1.7;">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</div>
+      </div>
+
+      <div style="display:flex; gap:20mm; align-items:flex-end;">
+        <div>
+          <div
+            style="font-size:7pt; letter-spacing:0.18em; text-transform:uppercase; color:#a09888; margin-bottom:2mm; font-weight:500;">
+            From</div>
+          <div style="font-size:11pt; color:white; font-weight:400;">[Sender Name]</div>
+        </div>
+        <div>
+          <div
+            style="font-size:7pt; letter-spacing:0.18em; text-transform:uppercase; color:#a09888; margin-bottom:2mm; font-weight:500;">
+            Client</div>
+          <div style="font-size:11pt; color:white; font-weight:400;">[Client Name]</div>
+        </div>
+        <div>
+          <div
+            style="font-size:7pt; letter-spacing:0.18em; text-transform:uppercase; color:#a09888; margin-bottom:2mm; font-weight:500;">
+            Proposal Date</div>
+          <div style="font-size:11pt; color:white; font-weight:400;">[Proposal Date]</div>
+        </div>
+        <div>
+          <div
+            style="font-size:7pt; letter-spacing:0.18em; text-transform:uppercase; color:#a09888; margin-bottom:2mm; font-weight:500;">
+            Focus</div>
+          <div style="font-size:11pt; color:white; font-weight:400;">[Proposal Focus]</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer" style="background:var(--ink); border-top:1px solid #2e2a26; justify-content:flex-end;">
+      <span class="footer-text" style="color:#5a5550;">1 / 8</span>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="sidebar">
+      <div class="sidebar-label">[Proposal Type]</div>
+      <div class="sidebar-title">[Project Name]</div>
+      <div class="sidebar-rule"></div>
+      <div class="sidebar-nav">
+        <div class="nav-item active">
+          <div class="nav-dot"></div>Overview
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>About Me
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>Recommendation
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>How it works
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>Investment
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>Other Services
+        </div>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="section-label">Overview</div>
+      <h2>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</h2>
+      <p class="lede">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus vitae justo facilisis
+        laoreet. Integer posuere, massa non porta suscipit, lorem arcu feugiat lectus, vitae dictum mi nibh at lorem.</p>
+
+      <p class="lede" style="margin-top:5mm;">Lorem ipsum dolor sit amet:</p>
+
+      <div class="issue-stack" style="margin-top:5mm;">
+        <div class="issue-card">
+          <div class="issue-content">
+            <div class="issue-item">
+              <div class="issue-item-row">
+                <svg class="issue-inline-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 7v6" stroke="#cfc7ba" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="12" cy="17" r="1.3" fill="#cfc7ba" />
+                  <path d="M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"
+                    stroke="#cfc7ba" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+                <div class="issue-item-copy">
+                  <h3>Lorem ipsum dolor</h3>
+                  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                </div>
+              </div>
+            </div>
+            <div class="issue-item">
+              <div class="issue-item-row">
+                <svg class="issue-inline-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 7v6" stroke="#cfc7ba" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="12" cy="17" r="1.3" fill="#cfc7ba" />
+                  <path d="M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"
+                    stroke="#cfc7ba" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+                <div class="issue-item-copy">
+                  <h3>Consectetur adipiscing</h3>
+                  <p>Sed non risus vitae justo facilisis laoreet.</p>
+                </div>
+              </div>
+            </div>
+            <div class="issue-item">
+              <div class="issue-item-row">
+                <svg class="issue-inline-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 7v6" stroke="#cfc7ba" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="12" cy="17" r="1.3" fill="#cfc7ba" />
+                  <path d="M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"
+                    stroke="#cfc7ba" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+                <div class="issue-item-copy">
+                  <h3>Integer posuere</h3>
+                  <p>Praesent commodo cursus magna, vel scelerisque nisl consectetur.</p>
+                </div>
+              </div>
+            </div>
+            <div class="issue-item">
+              <div class="issue-item-row">
+                <svg class="issue-inline-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 7v6" stroke="#cfc7ba" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="12" cy="17" r="1.3" fill="#cfc7ba" />
+                  <path d="M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"
+                    stroke="#cfc7ba" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+                <div class="issue-item-copy">
+                  <h3>Nullam id dolor</h3>
+                  <p>Donec ullamcorper nulla non metus auctor fringilla.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="footer-text">[Sender Name] · [Proposal Date]</span>
+      <span class="footer-text">2 / 8</span>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="sidebar">
+      <div class="sidebar-label">[Proposal Type]</div>
+      <div class="sidebar-title">[Project Name]</div>
+      <div class="sidebar-rule"></div>
+      <div class="sidebar-nav">
+        <div class="nav-item">
+          <div class="nav-dot"></div>Overview
+        </div>
+        <div class="nav-item active">
+          <div class="nav-dot"></div>About Me
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>Recommendation
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>How it works
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>Investment
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>Other Services
+        </div>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="section-label">About Me</div>
+      <p class="lede">Lorem ipsum dolor sit amet, <span class="text-highlight">consectetur adipiscing</span> elit. Sed
+        non risus vitae justo facilisis laoreet. Integer posuere, massa non porta suscipit, lorem arcu feugiat lectus.</p>
+
+      <p class="lede" style="margin-top:3mm; max-width:152mm;">Praesent commodo cursus magna, vel scelerisque nisl
+        consectetur. Etiam porta sem malesuada magna mollis euismod. <span class="text-highlight">Donec sed odio dui</span>,
+        curabitur blandit tempus porttitor, and <span class="text-highlight">maecenas faucibus mollis</span>.</p>
+
+      <p class="lede" style="max-width:152mm;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. This proposal
+        shows <span class="text-highlight">[primary value]</span> and clarifies how the work can move forward.</p>
+    </div>
+
+    <div class="footer">
+      <span class="footer-text">[Sender Name] · [Proposal Date]</span>
+      <span class="footer-text">3 / 8</span>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="sidebar">
+      <div class="sidebar-label">[Proposal Type]</div>
+      <div class="sidebar-title">[Project Name]</div>
+      <div class="sidebar-rule"></div>
+      <div class="sidebar-nav">
+        <div class="nav-item">
+          <div class="nav-dot"></div>About Me
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>Overview
+        </div>
+        <div class="nav-item active">
+          <div class="nav-dot"></div>Recommendation
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>How it works
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>Investment
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>Other Services
+        </div>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="section-label">Recommendation</div>
+      <h2><strong style="font-weight:600;">[Recommended Offer]:</strong><br>lorem ipsum dolor sit amet.</h2>
+      <p class="lede">Lorem ipsum dolor sit amet, consectetur adipiscing elit. A focused pass through [work area one],
+        [work area two], and [work area three], mapped against [client goal] and turned into a prioritized action plan.</p>
+
+      <p class="lede" style="margin-top:3mm;">Lorem ipsum dolor sit amet:</p>
+
+      <div class="deliverable-grid" style="margin-top:5mm; flex:1;">
+        <div class="deliverable-card">
+          <div class="card-bg-number">1</div>
+          <h3>Lorem ipsum dolor sit</h3>
+          <p>Consectetur adipiscing elit. Sed non risus vitae justo facilisis laoreet and integer posuere.</p>
+        </div>
+        <div class="deliverable-card">
+          <div class="card-bg-number">2</div>
+          <h3>Consectetur adipiscing elit</h3>
+          <p>Praesent commodo cursus magna, vel scelerisque nisl consectetur, especially around [important moment].</p>
+        </div>
+        <div class="deliverable-card">
+          <div class="card-bg-number">3</div>
+          <h3>Prioritized next steps</h3>
+          <p>Donec ullamcorper nulla non metus auctor fringilla, ranked by likely impact and implementation effort.</p>
+        </div>
+        <div class="accent-block">
+          <div class="card-bg-number">4</div>
+          <div class="work-block-title">Foundation for the next phase</div>
+          <p class="work-block-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, so the team can move forward.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="footer-text">[Sender Name] · [Proposal Date]</span>
+      <span class="footer-text">4 / 8</span>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="sidebar">
+      <div class="sidebar-label">[Proposal Type]</div>
+      <div class="sidebar-title">[Project Name]</div>
+      <div class="sidebar-rule"></div>
+      <div class="sidebar-nav">
+        <div class="nav-item">
+          <div class="nav-dot"></div>About Me
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>Overview
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>Recommendation
+        </div>
+        <div class="nav-item active">
+          <div class="nav-dot"></div>How it works
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>Investment
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>Other Services
+        </div>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="section-label">How it works</div>
+      <h2>[Timeline length] from intake to [final output].</h2>
+      <p class="lede">Lorem ipsum dolor sit amet, consectetur adipiscing elit, with <span class="text-highlight">early observations</span> shared along the way and <span class="text-highlight">clear checkpoints</span> as the work develops.</p>
+      <div class="timeline-grid" style="flex:1;">
+        <div class="timeline-card">
+          <div class="timeline-label">Phase 1</div>
+          <h3>Lorem ipsum and early observations</h3>
+          <div class="timeline-list">
+            <div class="timeline-item">
+              <div class="timeline-item-dot"></div>
+              <div class="timeline-item-text">Lorem ipsum dolor sit amet with [client/team/stakeholder].</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-item-dot"></div>
+              <div class="timeline-item-text"><span class="text-highlight">Context review</span>, where available, to understand priorities and
+                opportunity areas.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-item-dot"></div>
+              <div class="timeline-item-text">Walkthrough of key areas to capture friction, ambiguity, and missed
+                guidance moments.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-item-dot"></div>
+              <div class="timeline-item-text">Share <span class="text-highlight">early observations</span> so the team has visibility before the final
+                synthesis.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-card">
+          <div class="timeline-label">Phase 2</div>
+          <h3>Synthesis and action plan</h3>
+          <div class="timeline-list">
+            <div class="timeline-item">
+              <div class="timeline-item-dot"></div>
+              <div class="timeline-item-text">Synthesize findings into a clear view of the most important issues.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-item-dot"></div>
+              <div class="timeline-item-text"><span class="text-highlight">Prioritize improvements</span> by likely impact and implementation effort.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-item-dot"></div>
+              <div class="timeline-item-text">Produce the <span class="text-highlight">final output</span> and walkthrough materials.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-item-dot"></div>
+              <div class="timeline-item-text">Review the recommendations together and align on the next phase.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="footer-text">[Sender Name] · [Proposal Date]</span>
+      <span class="footer-text">5 / 8</span>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="sidebar">
+      <div class="sidebar-label">[Proposal Type]</div>
+      <div class="sidebar-title">[Project Name]</div>
+      <div class="sidebar-rule"></div>
+      <div class="sidebar-nav">
+        <div class="nav-item">
+          <div class="nav-dot"></div>About Me
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>Overview
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>Recommendation
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>How it works
+        </div>
+        <div class="nav-item active">
+          <div class="nav-dot"></div>Investment
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>Other Services
+        </div>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="section-label">Investment</div>
+      <h2>One fixed fee for the whole [Recommended Offer].</h2>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:5mm; flex:1;">
+        <div class="cost-total-box" style="justify-content:flex-start; padding-top:20mm;">
+          <div class="cost-kicker">[Recommended Offer]</div>
+          <div class="cost-amount">[Fee]</div>
+          <div
+            style="font-size:8.8pt; color:#a09888; font-weight:300; line-height:1.6; margin-top:3mm;">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. [Payment terms]
+          </div>
+          <div class="milestones">
+            <div class="milestone">
+              <div class="milestone-name">Time to delivery</div>
+              <div class="milestone-amount">[Duration]</div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-name">Starting date</div>
+              <div class="milestone-amount">[Start Date]</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:4mm; height:100%;">
+          <div
+            class="work-block"
+            style="flex:1; height:100%; display:flex; flex-direction:column; justify-content:flex-start; padding-top:20mm;">
+            <div class="work-block-title">What's included:</div>
+            <div class="included-list">
+              <div class="included-item">Lorem ipsum dolor sit amet</div>
+              <div class="included-item">Consectetur adipiscing elit</div>
+              <div class="included-item">Sed non risus vitae justo</div>
+              <div class="included-item">Praesent commodo cursus magna</div>
+              <div class="included-item">Queryable, LLM-ready output</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="footer-text">[Sender Name] · [Proposal Date]</span>
+      <span class="footer-text">6 / 8</span>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="sidebar">
+      <div class="sidebar-label">[Proposal Type]</div>
+      <div class="sidebar-title">[Project Name]</div>
+      <div class="sidebar-rule"></div>
+      <div class="sidebar-nav">
+        <div class="nav-item">
+          <div class="nav-dot"></div>About Me
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>Overview
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>Recommendation
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>How it works
+        </div>
+        <div class="nav-item">
+          <div class="nav-dot"></div>Investment
+        </div>
+        <div class="nav-item active">
+          <div class="nav-dot"></div>Other Services
+        </div>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="section-label">Other Services</div>
+      <h2>Other ways we can work together.</h2>
+      <p class="lede">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Here are other ways the collaboration can expand.</p>
+
+      <div class="support-grid" style="margin-top:5mm;">
+        <div class="support-card">
+          <div class="support-card-image image-placeholder">[Image]</div>
+          <h3>Lorem ipsum service one</h3>
+          <p>Consectetur adipiscing elit, turning priorities into clearer solutions and implementation-ready specs.</p>
+        </div>
+        <div class="support-card">
+          <div class="support-card-image image-placeholder">[Image]</div>
+          <h3>Lorem ipsum service two</h3>
+          <p>Branding, tokens, components, and guidelines that help the team create more consistently and faster.</p>
+        </div>
+        <div class="support-card">
+          <div class="support-card-image image-placeholder">[Image]</div>
+          <h3>Lorem ipsum service three</h3>
+          <p>A flexible retainer setup for ongoing reviews, decisions, and ad hoc work as the product and team evolve.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="footer-text">[Sender Name] · [Proposal Date]</span>
+      <span class="footer-text">7 / 8</span>
+    </div>
+  </div>
+
+  <div class="page" style="grid-template-columns:1fr; grid-template-rows:1fr auto;">
+    <div
+      style="background:var(--ink); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:18mm 24mm;">
+      <div style="font-size:52pt; margin-bottom:6mm; line-height:1; color:white;">✌︎</div>
+
+      <div
+        style="font-family:'Playfair Display',serif; font-size:26pt; font-weight:400; color:white; line-height:1.2; margin-bottom:5mm;">
+        [Contact Email]
+      </div>
+
+      <div style="width:20mm; height:2px; background:var(--accent);"></div>
+    </div>
+
+    <div class="footer" style="background:var(--ink); border-top:1px solid #2e2a26;">
+      <span class="footer-text" style="color:#5a5550;">[Sender Name] · [Proposal Date]</span>
+      <span class="footer-text" style="color:#5a5550;">8 / 8</span>
+    </div>
+  </div>
+
+</body>
+
+</html>
